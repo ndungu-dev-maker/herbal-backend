@@ -6,6 +6,25 @@ from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
 CORS(app)
 
+def create_table():
+    conn = sqlite3.connect("users.db")
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT UNIQUE,
+            password TEXT,
+            status TEXT DEFAULT 'pending'
+        )
+    """)
+
+    conn.commit()
+    conn.close()
+
+# 👇 CALL IT HERE
+create_table()
+
 # 🔹 Helper function to connect DB
 def get_db_connection():
     conn = sqlite3.connect("users.db")
